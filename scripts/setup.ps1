@@ -78,6 +78,7 @@ if (-not $SkipApps) {
     Install-Package 'AmN.yasb' 'yasb'
     Install-Package 'LGUG2Z.komorebi' 'komorebic'
     Install-Package 'LGUG2Z.whkd' 'whkd'
+    Install-Package 'LGUG2Z.masir' 'masir'
     if ($settings.enableWindhawkInstallation) { Install-Package 'RamenSoftware.Windhawk' 'windhawk' }
 }
 $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
