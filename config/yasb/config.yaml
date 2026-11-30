@@ -378,8 +378,6 @@ widgets:
         type: "magnified"
         orientation: "landscape"
         accent_color: "auto"
-      run_after:
-        - "cmd /c start \"\" /min pwsh -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File \"%USERPROFILE%/.config/yasb/theme_switcher.ps1\" watch-accent 30"
       callbacks:
         on_left: "toggle_gallery"
         on_middle: "do_nothing"
