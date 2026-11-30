@@ -1,0 +1,5 @@
+# Local overrides and downloaded binaries
+*.log
+.cache/
+*.tmp
+backups/
