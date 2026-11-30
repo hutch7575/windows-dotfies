@@ -1,0 +1,22 @@
+.shell pwsh
+# Windows-key-first hotkeys. If Windows grabs a binding, change it here.
+win + h : komorebic focus left
+win + j : komorebic focus down
+win + k : komorebic focus up
+win + l : komorebic focus right
+win + shift + h : komorebic move left
+win + shift + j : komorebic move down
+win + shift + k : komorebic move up
+win + shift + l : komorebic move right
+win + shift + f : komorebic toggle-float
+win + shift + m : komorebic toggle-monocle
+win + shift + r : komorebic reload-configuration
+win + ctrl + 1 : komorebic focus-workspace 0
+win + ctrl + 2 : komorebic focus-workspace 1
+win + ctrl + 3 : komorebic focus-workspace 2
+win + ctrl + 4 : komorebic focus-workspace 3
+win + ctrl + shift + 1 : komorebic move-to-workspace 0
+win + ctrl + shift + 2 : komorebic move-to-workspace 1
+win + ctrl + shift + 3 : komorebic move-to-workspace 2
+win + ctrl + shift + 4 : komorebic move-to-workspace 3
+win + shift + b : pwsh -NoProfile -WindowStyle Hidden -File "__LAUNCH_HELIUM__"

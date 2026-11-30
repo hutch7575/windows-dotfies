@@ -1,0 +1,5 @@
+{
+  "_comment": "Map wallpaper filename or stem (without extension) to an Okinami colour scheme. Unlisted wallpapers use Monochrome.",
+  "example-wallpaper.jpg": "Kanagawa Wave",
+  "my-other-wallpaper": "Catppuccin Mocha"
+}

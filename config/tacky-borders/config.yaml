@@ -1,0 +1,27 @@
+# Uses tacky-borders v1.6+ configuration schema. Edit under .config.
+watch_config_changes: true
+enable_logging: false
+enable_ipc_server: true
+rendering_backend: V2
+global:
+  border_width: 2
+  border_offset: -1
+  border_radius: Auto
+  border_z_order: AboveWindow
+  follow_native_border: true
+  initialize_delay: 200
+  unminimize_delay: 150
+  active_color: "#b2b2b2"
+  inactive_color: "#3f3f42"
+  animations:
+    enabled: false
+  effects:
+    enabled: false
+window_rules:
+  - match: Title
+    name: "Picture-in-Picture"
+    strategy: Contains
+    enabled: false
+  - match: Process
+    name: "YASB"
+    enabled: false

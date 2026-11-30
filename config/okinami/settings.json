@@ -1,0 +1,10 @@
+{
+  "wallpaperDirectory": "%USERPROFILE%\\Pictures\\Wallpapers",
+  "defaultTheme": "Monochrome",
+  "wallpaperThumbnailWidth": "auto",
+  "enableTackyBorders": true,
+  "enableWindhawkInstallation": true,
+  "enableDesktopCliWidgets": false,
+  "startWithWindows": true,
+  "restartPrompt": true
+}
