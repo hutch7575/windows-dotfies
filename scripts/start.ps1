@@ -18,3 +18,6 @@ $tacky = Join-Path $root 'tacky-borders\bin\tacky-borders.exe'
 if ($settings.enableTackyBorders -and (Test-Path $tacky) -and -not (Get-Process tacky-borders -ErrorAction SilentlyContinue)) {
     Start-Process $tacky -WindowStyle Hidden
 }
+if ($settings.enableDesktopCliWidgets) {
+    & (Join-Path $root 'okinami\scripts\desktop-panels.ps1')
+}
