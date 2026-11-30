@@ -1,13 +1,13 @@
 .shell pwsh
-# Windows-key-first hotkeys. If Windows grabs a binding, change it here.
-win + h : komorebic focus left
-win + j : komorebic focus down
-win + k : komorebic focus up
-win + l : komorebic focus right
-win + shift + h : komorebic move left
-win + shift + j : komorebic move down
-win + shift + k : komorebic move up
-win + shift + l : komorebic move right
+# Windows+Ctrl navigation avoids built-in Win+L (Lock) and similar conflicts.
+win + ctrl + h : komorebic focus left
+win + ctrl + j : komorebic focus down
+win + ctrl + k : komorebic focus up
+win + ctrl + l : komorebic focus right
+win + ctrl + shift + h : komorebic move left
+win + ctrl + shift + j : komorebic move down
+win + ctrl + shift + k : komorebic move up
+win + ctrl + shift + l : komorebic move right
 win + shift + f : komorebic toggle-float
 win + shift + m : komorebic toggle-monocle
 win + shift + r : komorebic reload-configuration
