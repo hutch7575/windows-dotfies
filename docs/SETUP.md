@@ -9,7 +9,7 @@ Windows 11 Pro, build 26300, PowerShell 7.7, Nvidia RTX 3050, one 3440 x 1440 di
 3. Place configs under the current user's .config folder; keep any existing personal wallpaper map and settings.json on reinstall.
 4. Patch the YASB wallpaper directory to the user's Pictures\Wallpapers folder; derive image thumbnail width from the actual primary monitor.
 5. Set user-scoped KOMOREBI_CONFIG_HOME and WHKD_CONFIG_HOME variables.
-6. Install YASB, Komorebi, whkd, and optionally Windhawk through WinGet.
+6. Install YASB, Komorebi, whkd, masir (focus follows mouse), and optionally Windhawk through WinGet.
 7. Fetch JetBrains Mono Nerd Font Propo from Nerd Fonts and register it for the current user.
 8. Fetch Tacky Borders v1.6.0 from its official release page and verify its ZIP with the upstream SHA256 file.
 9. Merge missing Windows Terminal schemes where the existing settings can be parsed.
