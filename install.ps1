@@ -6,7 +6,7 @@ try {
     $zip = Join-Path $work 'source.zip'
     Invoke-WebRequest 'https://github.com/hutch7575/windows-dotfies/archive/refs/heads/main.zip' -OutFile $zip
     Expand-Archive -LiteralPath $zip -DestinationPath $work -Force
-    $source = Get-ChildItem $work -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'scripts\setup.ps1') } | Select-Object -First 1
+    $source = Get-ChildItem $work -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'scripts\menu.ps1') } | Select-Object -First 1
     if (-not $source) { throw 'The repository archive does not contain scripts/setup.ps1.' }
-    & (Join-Path $source.FullName 'scripts\setup.ps1') -SourceRoot $source.FullName
+    & (Join-Path $source.FullName 'scripts\menu.ps1') -SourceRoot $source.FullName
 } finally { Remove-Item $work -Recurse -Force -ErrorAction SilentlyContinue }
