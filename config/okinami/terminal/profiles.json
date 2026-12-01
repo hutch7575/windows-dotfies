@@ -11,7 +11,8 @@
       },
       "padding": "20",
       "scrollbarState": "hidden",
-      "suppressApplicationTitle": true
+      "suppressApplicationTitle": true,
+      "tabTitle": "Okinami Clock"
     },
     {
       "guid": "{eb5a441a-df1a-4424-af55-0055f704c102}",
@@ -24,7 +25,8 @@
       },
       "padding": "8",
       "scrollbarState": "hidden",
-      "suppressApplicationTitle": true
+      "suppressApplicationTitle": true,
+      "tabTitle": "Okinami Cava"
     },
     {
       "guid": "{eb5a441a-df1a-4424-af55-0055f704c103}",
@@ -37,7 +39,8 @@
       },
       "padding": "12",
       "scrollbarState": "hidden",
-      "suppressApplicationTitle": true
+      "suppressApplicationTitle": true,
+      "tabTitle": "Okinami Kotofetch"
     }
   ]
 }
