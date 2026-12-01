@@ -1,0 +1,42 @@
+name: Validate Windows dotfiles
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lint:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse PowerShell files without executing them
+        shell: pwsh
+        run: |
+          $failed = $false
+          Get-ChildItem -Recurse -Filter '*.ps1' | ForEach-Object {
+              $tokens = $null
+              $parseErrors = $null
+              [System.Management.Automation.Language.Parser]::ParseFile($_.FullName,[ref]$tokens,[ref]$parseErrors) | Out-Null
+              foreach ($issue in $parseErrors) {
+                  Write-Host "::error file=$($_.FullName),line=$($issue.Extent.StartLineNumber)::$($issue.Message)"
+                  $failed = $true
+              }
+          }
+          if ($failed) { exit 1 }
+      - name: Check JSON configuration and expected panel definitions
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem -Path config -Recurse -Filter '*.json'
+          foreach ($item in $files) {
+              $null = Get-Content $item.FullName -Raw | ConvertFrom-Json
+              Write-Host "[OK] $($item.FullName)"
+          }
+          $panels = Get-Content config/okinami/terminal/panels.json -Raw | ConvertFrom-Json
+          $profiles = Get-Content config/okinami/terminal/profiles.json -Raw | ConvertFrom-Json
+          if ($panels.panels.Count -ne 3 -or $profiles.profiles.Count -ne 3) { throw 'Expected exactly 3 terminal panels and profiles' }
+      - name: Validate actual YASB YAML (no execution)
+        shell: pwsh
+        run: |
+          python -m pip install --disable-pip-version-check pyyaml
+          python -c "import pathlib,yaml; f=pathlib.Path('config/yasb/config.yaml'); s=f.read_text(encoding='utf-8'); s=s.replace('__WALLPAPER_THUMB_WIDTH__','430'); yaml.safe_load(s); print('YASB YAML valid')"
