@@ -3,12 +3,13 @@
 param([Parameter(Mandatory)][string]$SourceRoot,[switch]$NonInteractive,[ValidateSet('full','minimal','config')][string]$Preset='full')
 $ErrorActionPreference='Stop'
 if ($PSVersionTable.PSVersion.Major -lt 7 -or -not $IsWindows) { throw 'Run with PowerShell 7 on Windows 11.' }
-$choice=[ordered]@{ WindowManager=$true; Borders=$true; Windhawk=$true; CliTools=$true; PanelsOnStartup=$true; AutoStartup=$true; ReplaceConfigs=$true; SkipApps=$false; SkipRestart=$false }
+$choice=[ordered]@{ WindowManager=$true; Borders=$true; Windhawk=$true; ZenBrowser=$false; CliTools=$true; PanelsOnStartup=$true; AutoStartup=$true; ReplaceConfigs=$true; SkipApps=$false; SkipRestart=$false }
 function Use-Preset([string]$Name) {
     # Reset the preset every time, even if another preset was used previously.
     $choice.WindowManager=$true
     $choice.Borders=$true
     $choice.Windhawk=$true
+    $choice.ZenBrowser=$false
     $choice.CliTools=$true
     $choice.PanelsOnStartup=$true
     $choice.AutoStartup=$true
@@ -16,7 +17,7 @@ function Use-Preset([string]$Name) {
     $choice.SkipApps=$false
     $choice.SkipRestart=$false
     switch ($Name) {
-        'minimal' { $choice.WindowManager=$false; $choice.Borders=$false; $choice.Windhawk=$false; $choice.CliTools=$false; $choice.PanelsOnStartup=$false }
+        'minimal' { $choice.WindowManager=$false; $choice.Borders=$false; $choice.Windhawk=$false; $choice.ZenBrowser=$false; $choice.CliTools=$false; $choice.PanelsOnStartup=$false }
         'config' { $choice.SkipApps=$true; $choice.PanelsOnStartup=$false }
         'full' { }
     }
@@ -37,7 +38,8 @@ function Show-Menu {
         @('6','Start selected components with Windows','AutoStartup'),
         @('7','Replace existing managed config files (with backups)','ReplaceConfigs'),
         @('8','Install/repair applications','SkipApps'),
-        @('9','Offer Windows restart at end','SkipRestart')
+        @('9','Offer Windows restart at end','SkipRestart'),
+        @('0','Zen Browser (visible in demo; does not replace Helium)','ZenBrowser')
     )
     foreach($item in $items){
         $on=[bool]$choice[$item[2]]
@@ -64,6 +66,7 @@ if(-not $NonInteractive){
             '7' { Toggle 'ReplaceConfigs' }
             '8' { Toggle 'SkipApps' }
             '9' { Toggle 'SkipRestart' }
+            '0' { Toggle 'ZenBrowser' }
             'F' { Use-Preset 'full' }
             'M' { Use-Preset 'minimal' }
             'C' { Use-Preset 'config' }
@@ -92,6 +95,7 @@ $parameters=@{
     WindowManager=[bool]$choice.WindowManager
     Borders=[bool]$choice.Borders
     Windhawk=[bool]$choice.Windhawk
+    ZenBrowser=[bool]$choice.ZenBrowser
     CliTools=[bool]$choice.CliTools
     PanelsOnStartup=[bool]$choice.PanelsOnStartup
     AutoStartup=[bool]$choice.AutoStartup
