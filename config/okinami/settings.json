@@ -4,7 +4,11 @@
   "wallpaperThumbnailWidth": "auto",
   "enableTackyBorders": true,
   "enableWindhawkInstallation": true,
-  "enableDesktopCliWidgets": false,
+  "enableDesktopCliWidgets": true,
   "startWithWindows": true,
-  "restartPrompt": true
+  "restartPrompt": true,
+  "enableWindowManager": true,
+  "installCLITools": true,
+  "installZenBrowser": false,
+  "_help": "These are default values. The interactive menu writes your choices to this file while preserving wallpaper mapping and path preferences."
 }
