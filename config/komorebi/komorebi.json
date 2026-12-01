@@ -53,6 +53,21 @@
       "kind": "Title",
       "id": "Picture in picture",
       "matching_strategy": "Contains"
+    },
+    {
+      "kind": "Title",
+      "id": "Okinami Clock",
+      "matching_strategy": "Contains"
+    },
+    {
+      "kind": "Title",
+      "id": "Okinami Cava",
+      "matching_strategy": "Contains"
+    },
+    {
+      "kind": "Title",
+      "id": "Okinami Kotofetch",
+      "matching_strategy": "Contains"
     }
   ]
 }
