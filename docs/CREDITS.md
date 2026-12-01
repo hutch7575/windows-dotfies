@@ -1,34 +1,27 @@
-# Credits and provenance
+# Upstream authors and credits
 
-Primary theme author: [MrDLingters](https://github.com/MrDLingters).
+**Core Okinami theme and styling**: MrDLingters — https://github.com/MrDLingters/Okinami_YASB
+Source revision reviewed: 0a80174d5c64e6ee137f51821125f8f3582fa433 (30 September 2026).
 
-Original Okinami bar and palette CSS:
-https://github.com/MrDLingters/Okinami_YASB
-Observed upstream commit: 0a80174d5c64e6ee137f51821125f8f3582fa433 (30 September 2026).
-This repo adapts the creator's ThemeSwitcher_Version YASB config and stylesheet.
+**Theme switching and Windows Terminal palette collection**: MrDLingters — https://github.com/MrDLingters/YASB_ThemeSwitcher
+Source revision reviewed: e3af5ddc8d50153a5c6dc12196a25c27f5ee18e8 (30 September 2026).
 
-Original PowerShell theme switcher and Windows Terminal palettes:
-https://github.com/MrDLingters/YASB_ThemeSwitcher
-Observed upstream commit: e3af5ddc8d50153a5c6dc12196a25c27f5ee18e8 (30 September 2026).
+**Tool catalogue**: MrDLingters — https://github.com/MrDLingters/ThemesAndCustomizationTools
 
-Original collection of tools:
-https://github.com/MrDLingters/ThemesAndCustomizationTools
+**Alternate Miku configuration** (reference only; not installed): https://github.com/MrDLingters/Katsushika-Hokusai-x-Miku-theme
 
-Separate Miku configuration (research reference; not installed):
-https://github.com/MrDLingters/Katsushika-Hokusai-x-Miku-theme
+**Original terminal programs visible in video one**:
+- Clock-rs by Oughie — https://github.com/Oughie/clock-rs
+- Cava by karlstav — https://github.com/karlstav/cava
+- Kotofetch by hxpe-dev — https://github.com/hxpe-dev/kotofetch
 
-Independent software authors:
-- YASB: https://github.com/amnweb/yasb
-- Komorebi: https://github.com/LGUG2Z/komorebi
-- whkd: https://github.com/LGUG2Z/whkd
-- masir: https://github.com/LGUG2Z/masir
-- Tacky Borders: https://github.com/luke-you/tacky-borders
-- Windhawk: https://github.com/ramensoftware/windhawk
-- Nerd Fonts: https://github.com/ryanoasis/nerd-fonts
-- Clock-rs: https://github.com/Oughie/clock-rs
-- Cava: https://github.com/karlstav/cava
-- Momoisay-rs: https://github.com/haruki-nikaidou/momoisay-rs
+**Windows desktop stack**:
+- YASB by amnweb — https://github.com/amnweb/yasb
+- Komorebi, whkd, masir by LGUG2Z — https://github.com/LGUG2Z/komorebi , https://github.com/LGUG2Z/whkd , https://github.com/LGUG2Z/masir
+- Tacky Borders by luke-you — https://github.com/luke-you/tacky-borders
+- Windhawk by Ramen Software — https://github.com/ramensoftware/windhawk
+- Nerd Fonts — https://github.com/ryanoasis/nerd-fonts
+- Windows Terminal by Microsoft — https://github.com/microsoft/terminal
+- Zen Browser by the Zen OSS Team — https://github.com/zen-browser/desktop
 
-Public availability is not automatically a redistribution licence. The inspected Okinami and theme-switcher repository roots did not reveal obvious licence files. No new ownership of their adapted files is asserted. Check original authors' permissions before redistributing or adding a blanket open-source licence to this repository. Application and font binaries are not rehosted; the installer obtains them directly from their publishers.
-
-New integration scripts, screen adaptations, docs and installer implementation were created for this setup.
+This repository adapts third-party configuration files from the referenced repositories and adds an interactive installer, CLI/window layout integration, per-monitor scaling, custom preferences and documentation. Public GitHub availability does **not** prove redistribution or relicensing permission. No blanket third-party licence is asserted; verify upstream permissions before wider distribution. Application/font binaries aren't bundled, only fetched from official sources during installation.
