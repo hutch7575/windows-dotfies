@@ -113,7 +113,7 @@ Remove its startup entry:
 
 ## Testing and safety
 
-**The code is published and reviewed, but hasn't been executed on the target Windows machine.** An installation may need a local compatibility adjustment, especially on Windows build 26300. Clock-rs is built through Cargo and may require MSVC C++ Build Tools. Cava uses the official WinGet package. Kotofetch is downloaded from an official pinned release with a SHA-256 digest check.
+**The code is published and reviewed, but hasn't been executed on the target Windows machine.** An installation may need a local compatibility adjustment, especially on Windows build 26300. Clock-rs is built through Cargo and may require MSVC C++ Build Tools. Cava uses the official WinGet package. Noto Sans JP is fetched from the original Google Fonts repository for Kotofetch's Japanese characters. Kotofetch is downloaded from an official pinned release with a SHA-256 digest check.
 
 The installer creates backups of managed files before replacing them; don't skip reviewing them if you already have a working .config. Some third-party application files and Windows Terminal's native settings are outside .config by design. Windows-reserved shortcuts such as Win+L cannot be overridden by whkd; the configured movement shortcuts use Win+Ctrl instead. No full set of Windhawk mods is force-installed, so your existing Start Menu and Notification Centre designs are left intact.
 
