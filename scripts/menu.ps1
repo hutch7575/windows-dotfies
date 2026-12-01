@@ -5,10 +5,20 @@ $ErrorActionPreference='Stop'
 if ($PSVersionTable.PSVersion.Major -lt 7 -or -not $IsWindows) { throw 'Run with PowerShell 7 on Windows 11.' }
 $choice=[ordered]@{ WindowManager=$true; Borders=$true; Windhawk=$true; CliTools=$true; PanelsOnStartup=$true; AutoStartup=$true; ReplaceConfigs=$true; SkipApps=$false; SkipRestart=$false }
 function Use-Preset([string]$Name) {
+    # Reset the preset every time, even if another preset was used previously.
+    $choice.WindowManager=$true
+    $choice.Borders=$true
+    $choice.Windhawk=$true
+    $choice.CliTools=$true
+    $choice.PanelsOnStartup=$true
+    $choice.AutoStartup=$true
+    $choice.ReplaceConfigs=$true
+    $choice.SkipApps=$false
+    $choice.SkipRestart=$false
     switch ($Name) {
         'minimal' { $choice.WindowManager=$false; $choice.Borders=$false; $choice.Windhawk=$false; $choice.CliTools=$false; $choice.PanelsOnStartup=$false }
         'config' { $choice.SkipApps=$true; $choice.PanelsOnStartup=$false }
-        'full' { $choice.WindowManager=$true; $choice.Borders=$true; $choice.Windhawk=$true; $choice.CliTools=$true; $choice.PanelsOnStartup=$true }
+        'full' { }
     }
 }
 Use-Preset $Preset
