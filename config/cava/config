@@ -1,0 +1,26 @@
+# Okinami Cava spectrum, based on the original screenshot. See karlstav/cava.
+[general]
+framerate = 60
+bars = 36
+bar_width = 2
+bar_spacing = 1
+autosens = 1
+sensitivity = 100
+sleep_timer = 0
+
+[output]
+method = noncurses
+orientation = bottom
+channels = mono
+center_align = 1
+show_idle_bar_heads = 1
+
+[color]
+background = '#18181b'
+foreground = '#e5e7eb'
+gradient = 0
+
+[smoothing]
+monstercat = 0
+waves = 0
+noise_reduction = 77

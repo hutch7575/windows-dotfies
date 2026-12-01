@@ -1,0 +1,19 @@
+# Compact Japanese quote panel visible in the first Okinami demonstration.
+[display]
+horizontal_padding = 2
+vertical_padding = 1
+width = 38
+show_translation = ["english"]
+quote_color = "#e5e7eb"
+translation_color = "#b2b2b2"
+border_color = "#b2b2b2"
+font_size = "medium"
+bold = false
+border = true
+rounded_border = true
+source = false
+modes = ["proverb", "anime"]
+seed = 0
+centered = true
+dynamic = false
+animation = "none"
