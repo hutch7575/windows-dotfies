@@ -1,0 +1,43 @@
+{
+  "profiles": [
+    {
+      "guid": "{eb5a441a-df1a-4424-af55-0055f704c101}",
+      "name": "Okinami Clock",
+      "hidden": true,
+      "commandline": "pwsh.exe -NoLogo -NoProfile -NoExit -File \"__RUN_PANEL__\" -Panel clock",
+      "font": {
+        "face": "JetBrainsMono Nerd Font Propo",
+        "size": 27
+      },
+      "padding": "20",
+      "scrollbarState": "hidden",
+      "suppressApplicationTitle": true
+    },
+    {
+      "guid": "{eb5a441a-df1a-4424-af55-0055f704c102}",
+      "name": "Okinami Cava",
+      "hidden": true,
+      "commandline": "pwsh.exe -NoLogo -NoProfile -NoExit -File \"__RUN_PANEL__\" -Panel cava",
+      "font": {
+        "face": "JetBrainsMono Nerd Font Propo",
+        "size": 16
+      },
+      "padding": "8",
+      "scrollbarState": "hidden",
+      "suppressApplicationTitle": true
+    },
+    {
+      "guid": "{eb5a441a-df1a-4424-af55-0055f704c103}",
+      "name": "Okinami Kotofetch",
+      "hidden": true,
+      "commandline": "pwsh.exe -NoLogo -NoProfile -NoExit -File \"__RUN_PANEL__\" -Panel quote",
+      "font": {
+        "face": "JetBrainsMono Nerd Font Propo",
+        "size": 14
+      },
+      "padding": "12",
+      "scrollbarState": "hidden",
+      "suppressApplicationTitle": true
+    }
+  ]
+}
