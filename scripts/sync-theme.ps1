@@ -12,10 +12,16 @@ $subtext=[string]$scheme.brightBlack
 if(-not $foreground -or -not $background){return}
 function Set-Field([string]$Path,[string]$Field,[string]$Hex){
     if(-not(Test-Path $Path) -or $Hex -notmatch '^#[0-9a-fA-F]{6}$'){return}
-    $content=Get-Content $Path -Raw
-    $pattern='(?m)^('+[regex]::Escape($Field)+'\s*=\s*)["'+"'"+'][^"'+"'"+']+["'+"'"+']'
-    $updated=[regex]::Replace($content,$pattern,{param($m) $m.Groups[1].Value + "'" + $Hex + "'"})
-    if($updated -ne $content){Set-Content -LiteralPath $Path -Value $updated -Encoding utf8}
+    $lines=@(Get-Content -LiteralPath $Path -Encoding utf8)
+    $pattern='^\s*'+[regex]::Escape($Field)+'\s*='
+    $changed=$false
+    for($i=0;$i -lt $lines.Count;$i++){
+        if($lines[$i] -match $pattern){
+            $lines[$i]=$Field+' = "'+$Hex+'"'
+            $changed=$true
+        }
+    }
+    if($changed){$lines | Set-Content -LiteralPath $Path -Encoding utf8}
 }
 Set-Field (Join-Path $root 'cava\config') 'foreground' $foreground
 Set-Field (Join-Path $root 'cava\config') 'background' $background
