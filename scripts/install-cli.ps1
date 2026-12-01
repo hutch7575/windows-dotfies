@@ -49,3 +49,6 @@ if(-not $SkipKotofetch){
         } catch {Write-Warning "Kotofetch install failed: $_"}
     }
 }
+
+# Japanese quote glyphs may otherwise render as blank squares.
+& (Join-Path $PSScriptRoot 'install-japanese-font.ps1')
