@@ -77,4 +77,16 @@ if(-not $NonInteractive){
     $answer=Read-Host 'Apply these settings? [y/N]'
     if($answer -notmatch '^(y|yes)$'){Write-Host 'Cancelled; no changes made.';return}
 }
-& (Join-Path $SourceRoot 'scripts\setup.ps1') -SourceRoot $SourceRoot -WindowManager:$choice.WindowManager -Borders:$choice.Borders -Windhawk:$choice.Windhawk -CliTools:$choice.CliTools -PanelsOnStartup:$choice.PanelsOnStartup -AutoStartup:$choice.AutoStartup -ReplaceConfigs:$choice.ReplaceConfigs -SkipApps:$choice.SkipApps -SkipRestart:$choice.SkipRestart
+$parameters=@{
+    SourceRoot=$SourceRoot
+    WindowManager=[bool]$choice.WindowManager
+    Borders=[bool]$choice.Borders
+    Windhawk=[bool]$choice.Windhawk
+    CliTools=[bool]$choice.CliTools
+    PanelsOnStartup=[bool]$choice.PanelsOnStartup
+    AutoStartup=[bool]$choice.AutoStartup
+    ReplaceConfigs=[bool]$choice.ReplaceConfigs
+    SkipApps=[bool]$choice.SkipApps
+    SkipRestart=[bool]$choice.SkipRestart
+}
+& (Join-Path $SourceRoot 'scripts\setup.ps1') @parameters
