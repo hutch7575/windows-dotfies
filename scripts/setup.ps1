@@ -5,6 +5,7 @@ param(
   [bool]$WindowManager=$true,
   [bool]$Borders=$true,
   [bool]$Windhawk=$true,
+  [bool]$ZenBrowser=$false,
   [bool]$CliTools=$true,
   [bool]$PanelsOnStartup=$true,
   [bool]$AutoStartup=$true,
@@ -62,6 +63,7 @@ Get-ChildItem (Join-Path $SourceRoot 'scripts') -Filter '*.ps1' -File | ForEach-
 $settings = Get-Content (Join-Path $ok 'settings.json') -Raw | ConvertFrom-Json
 $settings.enableTackyBorders=[bool]$Borders
 $settings.enableWindhawkInstallation=[bool]$Windhawk
+$settings | Add-Member -NotePropertyName 'installZenBrowser' -NotePropertyValue ([bool]$ZenBrowser) -Force
 $settings.enableDesktopCliWidgets=[bool]($CliTools -and $PanelsOnStartup)
 $settings.startWithWindows=[bool]$AutoStartup
 $settings | Add-Member -NotePropertyName 'enableWindowManager' -NotePropertyValue ([bool]$WindowManager) -Force
@@ -107,6 +109,7 @@ if (-not $SkipApps) {
         Install-Package 'LGUG2Z.masir' 'masir'
     }
     if($Windhawk) { Install-Package 'RamenSoftware.Windhawk' 'windhawk' }
+    if($ZenBrowser) { Install-Package 'Zen-Team.Zen-Browser' 'zen' }
     if($CliTools) {
         Install-Package 'Microsoft.WindowsTerminal' 'wt.exe'
         & (Join-Path $scripts 'install-cli.ps1')
