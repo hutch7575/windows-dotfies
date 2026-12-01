@@ -1,41 +1,68 @@
-# Installation and maintenance
+# Windows 11 Okinami setup, repair and recovery
 
-## Target environment
-Windows 11 Pro, build 26300, PowerShell 7.7, Nvidia RTX 3050, one 3440 x 1440 display. These are the user-supplied specifications; scripts have not been executed on that physical machine.
+Target: Windows 11 Pro 26300, PowerShell 7.7, Nvidia RTX 3050, a single 3440x1440 primary screen. The installer uses the current user's home directory, not a hard-coded username.
 
-## Installer procedure
-1. Download this repository as a ZIP.
-2. Save previous YASB, Komorebi, whkd, Tacky Borders, Terminal and integration scripts to timestamped backups.
-3. Place configs under the current user's .config folder; keep any existing personal wallpaper map and settings.json on reinstall.
-4. Patch the YASB wallpaper directory to the user's Pictures\Wallpapers folder; derive image thumbnail width from the actual primary monitor.
-5. Set user-scoped KOMOREBI_CONFIG_HOME and WHKD_CONFIG_HOME variables.
-6. Install YASB, Komorebi, whkd, masir (focus follows mouse), and optionally Windhawk through WinGet.
-7. Fetch JetBrains Mono Nerd Font Propo from Nerd Fonts and register it for the current user.
-8. Fetch Tacky Borders v1.6.0 from its official release page and verify its ZIP with the upstream SHA256 file.
-9. Merge missing Windows Terminal schemes where the existing settings can be parsed.
-10. Set default YASB scheme to Monochrome, create a login startup shortcut, and offer an optional restart.
+## Installation
 
-For a config-only installation from a downloaded repository, use:
+Open PowerShell 7 and run:
+
+    irm https://raw.githubusercontent.com/hutch7575/windows-dotfies/main/install.ps1 | iex
+
+The one-liner downloads the GitHub repository archive, then launches **scripts/menu.ps1**. The menu supports Full, Minimal and Config-only presets; switches for the window manager, borders, Windhawk, Cava/Clock-rs/Kotofetch, three login panels, auto-start, preservation/replacement, Zen Browser and restart prompts; and a diagnostic shortcut. It shows the chosen values and asks for confirmation.
+
+If you downloaded the repo, run the menu directly:
+
+    pwsh -File .\scripts\menu.ps1 -SourceRoot .
+
+Or use the config-only setup directly:
 
     pwsh -File .\scripts\setup.ps1 -SourceRoot . -SkipApps -SkipRestart
 
-## What to edit
+## What installation changes
 
-- **.config\okinami\settings.json:** wallpaperDirectory, defaultTheme, wallpaperThumbnailWidth (auto or an integer), enableTackyBorders, enableWindhawkInstallation, startWithWindows, restartPrompt.
-- **.config\okinami\wallpaper-themes.json:** wallpaper names mapped to exact theme names. The default is Monochrome.
-- **.config\yasb\config.yaml:** YASB widgets, wallpaper gallery and shortcuts.
-- **.config\yasb\styles.css:** Okinami layout, geometry, fonts and colour scheme definitions.
-- **.config\komorebi\komorebi.json:** layouts and workspace rules.
-- **.config\whkdrc:** Win+Ctrl movement shortcuts.
-- **.config\tacky-borders\config.yaml:** border rendering and colour options.
+1. Back up existing managed .config files in .config\okinami\backups\YYYYMMDD-HHMMSS.
+2. Copy the Okinami YASB configs, original theme switcher and your selected components to .config, preserving settings.json and wallpaper-themes.json if already present.
+3. Replace YASB wallpaper placeholders with your Pictures\Wallpapers location; calculate gallery thumbnail width from the actual monitor size.
+4. Set user-scoped KOMOREBI_CONFIG_HOME and WHKD_CONFIG_HOME for a neat .config directory.
+5. Install official WinGet packages according to your menu selections: YASB, Komorebi, whkd, masir, Windhawk, Zen Browser and Windows Terminal.
+6. Download JetBrainsMono Nerd Font Propo from Nerd Fonts for the current user.
+7. If borders are enabled, download and SHA256-verify an official pinned Tacky Borders release.
+8. If CLI tools are enabled, install Cava (WinGet), Clock-rs (Cargo/Rust) and Kotofetch (verified pinned portable binary). Put their configs under .config.
+9. If CLI tools are enabled, create a Windows junction from Kotofetch's native config folder to your .config\kotofetch, and merge three profiles into Windows Terminal's native settings JSON. Other Terminal profiles are preserved; backups are created.
+10. Set initial Monochrome colours across YASB, Terminal, border and CLI configs.
+11. Create one Startup shortcut if requested, otherwise remove any previous Okinami shortcut.
+12. Ask whether to restart; declining leaves files installed and lets you launch the environment manually.
 
-**Caution:** reinstalling from the repository copies fresh YASB and Komorebi configs, after backing up the existing ones. Your settings.json and wallpaper mappings are preserved.
+No tool removes your existing apps or wallpapers. Windows Terminal native settings and package binary locations are Windows-controlled exceptions to keeping everything under .config. WinGet may request administrator approval for individual apps.
 
-## Troubleshooting
-Run the doctor.ps1 script. Sign out and back in if freshly installed WinGet commands cannot be found. If the YASB gallery is empty, place supported image files in Pictures\Wallpapers.
+## Panel locations and adjustments
 
-Windows Terminal may contain comments or advanced JSONC fields; if parsing fails, its existing settings are left alone. In that case merge schemes manually from .config\okinami\terminal-schemes.json.
+The first video shows Clock-rs top-right, Cava lower-left and Kotofetch lower-right. The screenshot coordinates are sampled in VIDEO-POSITIONS.md. Windows Terminal's supported -f, --pos and --size arguments are used for video-style focus-mode windows; see TERMINAL.md for commands.
 
-Win+L always locks Windows; Win+Ctrl movement shortcuts are chosen for reduced conflict. The installer does not disable Windows key combinations in the registry. The masir tool is started through Komorebi for focus-follows-mouse.
+Edit .config\okinami\terminal\panels.json to alter the relative X/Y starting coordinates and text dimensions. Edit .config\okinami\terminal\profiles.json to alter fonts and padding, then reapply with scripts/terminal-profiles.ps1.
 
-For recovery, run stop.ps1, remove the shortcut with uninstall-startup.ps1, then copy individual originals from backups. Installing this repo never removes third-party applications.
+## Config files
+
+- .config\okinami\settings.json: wallpaper folder, default scheme, thumbnail size, install components, app startup and restart prompt.
+- .config\okinami\wallpaper-themes.json: map wallpaper filenames to schemes; unlisted wallpapers use Monochrome.
+- .config\yasb\config.yaml and styles.css: Okinami widget arrangement and all author-derived colour blocks.
+- .config\cava\config: audio bars, smoothing, colours.
+- .config\clock-rs\conf.toml: large digital clock options and date format.
+- .config\kotofetch\config.toml: quote frame, translations and text.
+- .config\komorebi\komorebi.json: desktop workspaces, spacing, floating-window rules.
+- .config\whkdrc: Win+Ctrl navigation and Win+Shift+B Helium launcher.
+- .config\tacky-borders\config.yaml: theme matching outlines.
+
+## Diagnostics / rollback
+
+    pwsh -File "$env:USERPROFILE\.config\okinami\scripts\doctor.ps1"
+    pwsh -File "$env:USERPROFILE\.config\okinami\scripts\stop.ps1"
+    pwsh -File "$env:USERPROFILE\.config\okinami\scripts\uninstall-startup.ps1"
+
+Restore any backed-up files manually if your old theme needs to be restored. To remove only Okinami Windows Terminal profiles (without touching your other profiles), use scripts/terminal-profiles.ps1 -Remove. Kotofetch's native folder junction and applications are not automatically uninstalled by the stop script.
+
+## Compatibility and limitations
+
+The scripts have been statically reviewed and committed to GitHub, **not run on the target Windows computer**. Treat the first actual installation as a local compatibility test. Windows 11 build 26300 may behave differently with Windhawk or Komorebi. Clock-rs builds through Rust and may require the MSVC C++ build tools. Windows Terminal with unusual JSONC may require manual profile merge. The panel positions are proportional; exact outer pixel sizes depend on font rendering/DPI.
+
+We intentionally do not force the unrelated Miku Windhawk presets into the Okinami theme. Windows-reserved shortcuts like Win+L are not disabled; the project uses Win+Ctrl shortcuts instead. The default browser is not changed.
