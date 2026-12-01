@@ -1,6 +1,17 @@
 # Install Okinami into the current user's .config folder. Requires Windows + PowerShell 7.
 [CmdletBinding()]
-param([Parameter(Mandatory)][string]$SourceRoot,[switch]$SkipApps,[switch]$SkipRestart)
+param(
+  [Parameter(Mandatory)][string]$SourceRoot,
+  [bool]$WindowManager=$true,
+  [bool]$Borders=$true,
+  [bool]$Windhawk=$true,
+  [bool]$CliTools=$true,
+  [bool]$PanelsOnStartup=$true,
+  [bool]$AutoStartup=$true,
+  [bool]$ReplaceConfigs=$true,
+  [switch]$SkipApps,
+  [switch]$SkipRestart
+)
 $ErrorActionPreference = 'Stop'
 if (-not $IsWindows -or $PSVersionTable.PSVersion.Major -lt 7) { throw 'Requires Windows and PowerShell 7 (pwsh).' }
 $root = Join-Path $env:USERPROFILE '.config'
@@ -16,7 +27,7 @@ function Backup([string]$path,[string]$relative) {
 function Copy-Config([string]$source,[string]$relative,[bool]$keepExisting=$false) {
     $src = Join-Path $SourceRoot $source
     $dst = Join-Path $root $relative
-    if ($keepExisting -and (Test-Path $dst)) { return }
+    if (($keepExisting -or -not $ReplaceConfigs) -and (Test-Path $dst)) { return }
     if (-not (Test-Path $src)) { throw "Missing source file: $source" }
     Backup $dst $relative
     New-Item (Split-Path $dst -Parent) -ItemType Directory -Force | Out-Null
@@ -32,6 +43,13 @@ Write-Host "[Okinami] Setting up $root" -ForegroundColor Cyan
  @('config\tacky-borders\config.yaml','tacky-borders\config.yaml'),
  @('config\okinami\terminal-schemes.json','okinami\terminal-schemes.json')
 ) | ForEach-Object { Copy-Config $_[0] $_[1] }
+if($CliTools) {
+    Copy-Config 'config\cava\config' 'cava\config'
+    Copy-Config 'config\clock-rs\conf.toml' 'clock-rs\conf.toml'
+    Copy-Config 'config\kotofetch\config.toml' 'kotofetch\config.toml'
+    Copy-Config 'config\okinami\terminal\panels.json' 'okinami\terminal\panels.json'
+    Copy-Config 'config\okinami\terminal\profiles.json' 'okinami\terminal\profiles.json'
+}
 Copy-Config 'config\okinami\settings.json' 'okinami\settings.json' $true
 Copy-Config 'config\okinami\wallpaper-themes.json' 'okinami\wallpaper-themes.json' $true
 $scripts = Join-Path $ok 'scripts'
@@ -42,6 +60,13 @@ Get-ChildItem (Join-Path $SourceRoot 'scripts') -Filter '*.ps1' -File | ForEach-
     Copy-Item $_.FullName $dest -Force
 }
 $settings = Get-Content (Join-Path $ok 'settings.json') -Raw | ConvertFrom-Json
+$settings.enableTackyBorders=[bool]$Borders
+$settings.enableWindhawkInstallation=[bool]$Windhawk
+$settings.enableDesktopCliWidgets=[bool]($CliTools -and $PanelsOnStartup)
+$settings.startWithWindows=[bool]$AutoStartup
+$settings | Add-Member -NotePropertyName 'enableWindowManager' -NotePropertyValue ([bool]$WindowManager) -Force
+$settings | Add-Member -NotePropertyName 'installCLITools' -NotePropertyValue ([bool]$CliTools) -Force
+$settings | ConvertTo-Json -Depth 32 | Set-Content (Join-Path $ok 'settings.json') -Encoding utf8
 $wallpapers = [Environment]::ExpandEnvironmentVariables([string]$settings.wallpaperDirectory)
 if (-not $wallpapers) { $wallpapers = Join-Path $env:USERPROFILE 'Pictures\Wallpapers' }
 New-Item $wallpapers -ItemType Directory -Force | Out-Null
@@ -76,10 +101,16 @@ function Install-Package([string]$id,[string]$cmd) {
 }
 if (-not $SkipApps) {
     Install-Package 'AmN.yasb' 'yasb'
-    Install-Package 'LGUG2Z.komorebi' 'komorebic'
-    Install-Package 'LGUG2Z.whkd' 'whkd'
-    Install-Package 'LGUG2Z.masir' 'masir'
-    if ($settings.enableWindhawkInstallation) { Install-Package 'RamenSoftware.Windhawk' 'windhawk' }
+    if($WindowManager) {
+        Install-Package 'LGUG2Z.komorebi' 'komorebic'
+        Install-Package 'LGUG2Z.whkd' 'whkd'
+        Install-Package 'LGUG2Z.masir' 'masir'
+    }
+    if($Windhawk) { Install-Package 'RamenSoftware.Windhawk' 'windhawk' }
+    if($CliTools) {
+        Install-Package 'Microsoft.WindowsTerminal' 'wt.exe'
+        & (Join-Path $scripts 'install-cli.ps1')
+    }
 }
 $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
 
@@ -107,7 +138,7 @@ if (-not $SkipApps) {
 }
 
 # Optional borders: pinned official release, verified against the author's SHA256 file.
-if (-not $SkipApps -and $settings.enableTackyBorders) {
+if (-not $SkipApps -and $Borders) {
     try {
         $version = 'v1.6.0'
         $asset = "tacky-borders-$version.zip"
@@ -151,11 +182,17 @@ try {
         }
     }
 } catch { Write-Warning "Windows Terminal was not updated; existing settings were kept: $_" }
+if($CliTools){
+    try {
+        & (Join-Path $scripts 'link-kotofetch.ps1') -ReplaceExisting:$ReplaceConfigs
+        & (Join-Path $scripts 'terminal-profiles.ps1')
+    } catch { Write-Warning "One or more CLI terminal integrations could not be applied: $_" }
+}
 try { & (Join-Path $root 'yasb\theme_switcher.ps1') set ([string]$settings.defaultTheme) }
 catch { Write-Warning "Initial theme switch failed: $_" }
 
 # Use one per-user startup shortcut, without scheduling an admin task.
-if ($settings.startWithWindows) {
+if ($AutoStartup) {
     try {
         $startup = Join-Path ([Environment]::GetFolderPath('Startup')) 'Okinami Desktop.lnk'
         $shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut($startup)
@@ -164,6 +201,10 @@ if ($settings.startWithWindows) {
         $shortcut.WorkingDirectory = $ok
         $shortcut.Save()
     } catch { Write-Warning "Startup shortcut creation failed: $_" }
+}
+if(-not $AutoStartup){
+    $link=Join-Path ([Environment]::GetFolderPath('Startup')) 'Okinami Desktop.lnk'
+    if(Test-Path $link){ Remove-Item $link -Force }
 }
 Write-Host "[Okinami] Installed. Backups: $backup" -ForegroundColor Green
 Write-Host "[Okinami] Wallpaper folder: $wallpapers; monitor: $width px; gallery images: $thumb px"
