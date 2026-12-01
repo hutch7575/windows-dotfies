@@ -18,6 +18,8 @@ Install only CLI tools or repair a missing executable:
 
     pwsh -File "$env:USERPROFILE\.config\okinami\scripts\install-cli.ps1"
 
+Japanese text is supported with **Noto Sans JP** (installed from Google Fonts by scripts/install-japanese-font.ps1). The project does not redistribute any fonts.
+
 Install all three Terminal profiles or repair their integration:
 
     pwsh -File "$env:USERPROFILE\.config\okinami\scripts\terminal-profiles.ps1"
