@@ -490,4 +490,9 @@ if (Test-Path -LiteralPath $YasbColorsPath) {
         Set-Content -LiteralPath $AccentStateFile -Encoding utf8 -NoNewline
 }
 
+# Keep external console panels in sync with YASB and Terminal.
+$externalSync = Join-Path $env:USERPROFILE '.config\okinami\scripts\sync-theme.ps1'
+if(Test-Path $externalSync){
+    try { & $externalSync -Theme $targetTheme } catch { Write-Warning "CLI colour sync failed: $_" }
+}
 Write-Output "Theme switched to: $targetTheme"
